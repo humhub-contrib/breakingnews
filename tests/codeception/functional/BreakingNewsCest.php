@@ -67,4 +67,33 @@ class BreakingNewsCest
         $I->dontSeeBreakingNews();
     }
 
+    public function testPlaceholders(FunctionalTester $I)
+    {
+        $I->wantToTest('if the placeholders are replaced with the values of the viewing user');
+
+        $form = new EditForm();
+        $form->title = 'Hello {firstname}!';
+        $form->active = true;
+        $form->reset = true;
+        $form->message = 'Welcome **{firstname} {lastname}**, {unknown}';
+        $form->save();
+
+        $I->amUser1();
+        $I->amOnRoute('/breakingnews/index');
+        $I->see('Hello Peter!');
+        $I->see('Welcome Peter Tester, {unknown}');
+        $I->dontSee('{firstname}');
+    }
+
+    public function testPlaceholdersHint(FunctionalTester $I)
+    {
+        $I->wantToTest('if the available placeholders are listed in the configuration');
+
+        $I->amAdmin();
+        $I->amOnRoute('/breakingnews/admin');
+        $I->see('{displayName}');
+        $I->see('{firstname}');
+        $I->see('{lastname}');
+    }
+
 }

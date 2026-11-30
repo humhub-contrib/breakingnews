@@ -1,6 +1,10 @@
 Changelog
 =========
 
+1.1.3 (Unreleased)
+------------------
+- Enh: Placeholders for profile fields like `{firstname}` in the title and message
+
 1.1.2 (October 26, 2026)
 ------------------------
 - Fix #45: Expiration time zone; Active state of the form; Access to the news modal; Form validation; Escaped title; News modal not shown in 1.19

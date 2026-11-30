@@ -5,6 +5,7 @@ namespace humhub\modules\breakingnews\models;
 use DateTime;
 use humhub\libs\DateHelper;
 use humhub\libs\DbDateValidator;
+use humhub\modules\breakingnews\helpers\Placeholders;
 use humhub\modules\breakingnews\Module;
 use humhub\modules\content\widgets\richtext\RichText;
 use humhub\modules\user\models\Group;
@@ -144,7 +145,10 @@ class EditForm extends Model
     {
         return [
             'activeGroups' => Yii::t('BreakingnewsModule.base', 'If no group is ticked, everyone will see this breaking news.'),
-            'message' => Yii::t('BreakingnewsModule.base', 'Note: You can use markdown syntax.'),
+            'message' => Yii::t('BreakingnewsModule.base', 'Note: You can use markdown syntax.') . ' '
+                . Yii::t('BreakingnewsModule.base', 'The following placeholders in the title and message are replaced with the values of the viewing user: {placeholders}', [
+                    'placeholders' => implode(' ', Placeholders::getAvailable()),
+                ]),
         ];
     }
 
