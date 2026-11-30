@@ -53,10 +53,9 @@ class BreakingNewsCest
         $I->expectTo('see the breaking news');
         $I->seeBreakingNews();
 
-        $I->amGoingTo('not to see not expired breaking news');
-        $form->active = true;
-        $form->expiresAt = (new \DateTime())->modify('-10 days')->format('Y-m-d H:i:s');
-        $form->save();
+        $I->amGoingTo('not to see expired breaking news');
+        // The form rejects a past expiration date for an active news, so the news expires on its own
+        $this->module->settings->set('expiresAt', (new \DateTime())->modify('-10 days')->format('Y-m-d H:i:s'));
         $I->expectTo('not to see the breaking news');
         $I->dontSeeBreakingNews();
 
@@ -65,6 +64,35 @@ class BreakingNewsCest
         $form->save();
         $I->expect('not to see the breaking news');
         $I->dontSeeBreakingNews();
+    }
+
+    public function testPlaceholders(FunctionalTester $I)
+    {
+        $I->wantToTest('if the placeholders are replaced with the values of the viewing user');
+
+        $form = new EditForm();
+        $form->title = 'Hello {firstname}!';
+        $form->active = true;
+        $form->reset = true;
+        $form->message = 'Welcome **{firstname} {lastname}**, {unknown}';
+        $form->save();
+
+        $I->amUser1();
+        $I->amOnRoute('/breakingnews/index');
+        $I->see('Hello Peter!');
+        $I->see('Welcome Peter Tester, {unknown}');
+        $I->dontSee('{firstname}');
+    }
+
+    public function testPlaceholdersHint(FunctionalTester $I)
+    {
+        $I->wantToTest('if the available placeholders are listed in the configuration');
+
+        $I->amAdmin();
+        $I->amOnRoute('/breakingnews/admin');
+        $I->see('{displayName}');
+        $I->see('{firstname}');
+        $I->see('{lastname}');
     }
 
 }
