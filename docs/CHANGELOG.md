@@ -1,8 +1,8 @@
 Changelog
 =========
 
-1.1.3 (Unreleased)
-------------------
+1.1.3 (November 30, 2026)
+-------------------------
 - Enh: Placeholders for profile fields like `{firstname}` in the title and message
 
 1.1.2 (October 26, 2026)
