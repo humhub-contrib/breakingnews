@@ -37,6 +37,9 @@ class IndexController extends Controller
             throw new NotFoundHttpException();
         }
 
+        // Mark the news as seen only once it is actually delivered, not when a page that loads it is rendered
+        Module::markAsSeen();
+
         return $this->renderAjax('index', [
             'title' => Setting::get('title'),
             'message' => Setting::get('message'),

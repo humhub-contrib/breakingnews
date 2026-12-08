@@ -10,11 +10,14 @@ use yii\helpers\Url;
 class Module extends \humhub\components\Module
 {
     /**
+     * Checks if the breaking news modal should be shown on the current page
+     *
      * @return bool
      */
     public static function showBreakingNews()
     {
-        if (!Yii::$app->request->isConsoleRequest && Yii::$app->controller?->layout === '@humhub/modules/user/views/layouts/main') {
+        // Not on pages with the login layout, which is also referenced as `@user/views/layouts/main` (e.g. 2FA check)
+        if (!Yii::$app->request->isConsoleRequest && static::isLoginLayout(Yii::$app->controller?->layout)) {
             return false;
         }
 
@@ -28,7 +31,28 @@ class Module extends \humhub\components\Module
         $lastSeenTS = $module->settings->user()->get('timestamp');
         $currentNewsTS = $module->settings->get('timestamp');
 
-        return $currentNewsTS != null && $lastSeenTS != $currentNewsTS;
+        if ($currentNewsTS == null || $lastSeenTS == $currentNewsTS) {
+            return false;
+        }
+
+        // Hold back while the user still has to pass a mandatory flow, e.g. the 2FA check (user gates, since HumHub 1.19)
+        return !(Yii::$app->has('gateManager') && Yii::$app->gateManager->hasOpenGate());
+    }
+
+    private static function isLoginLayout($layout): bool
+    {
+        return is_string($layout)
+            && Yii::getAlias($layout, false) === Yii::getAlias('@humhub/modules/user/views/layouts/main');
+    }
+
+    /**
+     * Marks the current breaking news as seen by the current user
+     */
+    public static function markAsSeen(): void
+    {
+        /** @var Module $module */
+        $module = Yii::$app->getModule('breakingnews');
+        $module->settings->user()->set('timestamp', $module->settings->get('timestamp'));
     }
 
     /**

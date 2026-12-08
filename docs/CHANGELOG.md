@@ -1,6 +1,10 @@
 Changelog
 =========
 
+1.1.4 (Unreleased)
+------------------
+- Fix: Breaking news marked as seen on pages that cannot show it, e.g. the 2FA check page after login
+
 1.1.3 (November 30, 2026)
 -------------------------
 - Enh: Placeholders for profile fields like `{firstname}` in the title and message
