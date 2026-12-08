@@ -3,7 +3,6 @@
 namespace humhub\modules\breakingnews;
 
 use humhub\modules\breakingnews\widgets\BreakingNewsWidget;
-use Yii;
 use yii\base\WidgetEvent;
 
 class Events
@@ -16,10 +15,7 @@ class Events
     public static function onLayoutAddonsBeforeRun($event)
     {
         if (Module::showBreakingNews()) {
-            // Set the new timestamp
-            /** @var Module $module */
-            $module = Yii::$app->getModule('breakingnews');
-            $module->settings->user()->set('timestamp', $module->settings->get('timestamp'));
+            // The news is marked as seen when the modal is loaded, see IndexController::actionIndex()
             $event->sender->addWidget(BreakingNewsWidget::class, [], ['sortOrder' => 1]);
         }
     }

@@ -6,6 +6,14 @@ Changelog
 - Enh: Date and time pickers of the core namespace instead of the deprecated `ui` module classes
 - Fix: Functional test set a past expiration date through the form, which the validation rejects since 1.1.2
 
+1.1.4 (December 8, 2026)
+------------------------
+- Fix: Breaking news marked as seen on pages that cannot show it, e.g. the 2FA check page after login
+
+1.1.3 (November 30, 2026)
+-------------------------
+- Enh: Placeholders for profile fields like `{firstname}` in the title and message
+
 1.1.2 (October 26, 2026)
 ------------------------
 - Fix #45: Expiration time zone; Active state of the form; Access to the news modal; Form validation; Escaped title; News modal not shown in 1.19
