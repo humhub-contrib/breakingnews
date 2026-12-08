@@ -1,8 +1,8 @@
 Changelog
 =========
 
-1.1.4 (Unreleased)
-------------------
+1.1.4 (December 8, 2026)
+------------------------
 - Fix: Breaking news marked as seen on pages that cannot show it, e.g. the 2FA check page after login
 
 1.1.3 (November 30, 2026)
