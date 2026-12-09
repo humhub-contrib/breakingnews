@@ -15,4 +15,5 @@ return [
     'Title' => 'Titre',
     'Invalid groups.' => '',
     'The expiration date must not be in the past.' => '',
+    'The following placeholders in the title and message are replaced with the values of the viewing user: {placeholders}' => '',
 ];
