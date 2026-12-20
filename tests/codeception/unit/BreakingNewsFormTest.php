@@ -5,13 +5,10 @@ namespace tests\codeception\unit\modules\breakingnews;
 use humhub\modules\breakingnews\Module;
 use Yii;
 use tests\codeception\_support\HumHubDbTestCase;
-use Codeception\Specify;
 use humhub\modules\breakingnews\models\EditForm;
 
 class BreakingNewsFormTest extends HumHubDbTestCase
 {
-    use Specify;
-
     /**
      * @var Module
      */
