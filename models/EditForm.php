@@ -82,11 +82,11 @@ class EditForm extends Model
      */
     public function validateNotInPast($attribute)
     {
-        if (!$this->active || empty($this->$attribute)) {
+        if (!$this->active || empty($this->{$attribute})) {
             return;
         }
 
-        $expiresAt = DateTime::createFromFormat('Y-m-d H:i:s', $this->$attribute, DateHelper::getSystemTimeZone());
+        $expiresAt = DateTime::createFromFormat('Y-m-d H:i:s', $this->{$attribute}, DateHelper::getSystemTimeZone());
         if ($expiresAt && $expiresAt < new DateTime('now', DateHelper::getSystemTimeZone())) {
             $this->addError($attribute, Yii::t('BreakingnewsModule.base', 'The expiration date must not be in the past.'));
         }
@@ -97,10 +97,10 @@ class EditForm extends Model
      */
     public function validateActiveGroups($attribute)
     {
-        $value = $this->$attribute;
+        $value = $this->{$attribute};
 
         if ($value === null || $value === '') {
-            $this->$attribute = [];
+            $this->{$attribute} = [];
             return;
         }
 
@@ -115,12 +115,12 @@ class EditForm extends Model
 
         if (!$valid) {
             // Reset an invalid value, so it can't break the form rendering
-            $this->$attribute = [];
+            $this->{$attribute} = [];
             $this->addError($attribute, Yii::t('BreakingnewsModule.base', 'Invalid groups.'));
             return;
         }
 
-        $this->$attribute = array_values(array_unique(array_map('intval', $value)));
+        $this->{$attribute} = array_values(array_unique(array_map('intval', $value)));
     }
 
     /**

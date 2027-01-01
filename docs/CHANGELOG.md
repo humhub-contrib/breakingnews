@@ -1,6 +1,10 @@
 Changelog
 =========
 
+1.1.5 (Unreleased)
+------------------
+- Enh: Automated code refactoring for HumHub 1.18 using Rector
+
 1.1.4 (December 8, 2026)
 ------------------------
 - Fix: Breaking news marked as seen on pages that cannot show it, e.g. the 2FA check page after login
